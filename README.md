@@ -1,17 +1,17 @@
-# RTOS Task Scheduler — closed-loop FreeRTOS temperature control
+# RTOS Task Scheduler, closed loop FreeRTOS temperature control
 
 ![CI](https://github.com/dwijjoshi14/rtos-task-scheduler/actions/workflows/ci.yml/badge.svg)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![C11](https://img.shields.io/badge/C-11-informational)
 ![tests](https://img.shields.io/badge/tests-77%20cases%20%2F%20494%20checks-success)
 
-A three-task FreeRTOS application that regulates the temperature of a simulated
+A FreeRTOS application with three tasks that regulates the temperature of a simulated
 device. The task logic is written against the standard FreeRTOS API and runs on
 Linux, macOS or WSL through a POSIX port (`pthreads`), so the same sources build
 for an STM32 target.
 
-The interesting part is that the sensor is **not** a scripted waveform. It
-samples a first-order thermal plant that is heated by a workload and cooled by
+The sensor is **not** a scripted waveform. It
+samples a first order thermal plant that is heated by a workload and cooled by
 the fan the controller commands, so the system exhibits real closed-loop
 behaviour: overshoot, saturation when the load exceeds the fan's capacity, a
 critical alert, and recovery when the load drops.
