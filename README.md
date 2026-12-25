@@ -16,6 +16,22 @@ the fan the controller commands, so the system exhibits real closed-loop
 behaviour: overshoot, saturation when the load exceeds the fan's capacity, a
 critical alert, and recovery when the load drops.
 
+## Live demo
+
+[![RTOS Task Scheduler live demo: temperature trace and fan duty stepping through the real control loop](demo/screenshot.png)](https://dwijjoshi14.github.io/demos/rtos-task-scheduler/)
+
+**Run it in your browser:** https://dwijjoshi14.github.io/demos/rtos-task-scheduler/
+
+The page runs the repo's real control policy (`control_logic.c`), EMA filter (`signal_filter.c`) and thermal plant (`thermal_model.c`) in the browser. Watch the temperature trace and the fan duty step through OFF, LOW, HIGH and MAX, then tick the stuck sensor box to see the health check hold the last good fan state.
+
+- **What is real:** the hysteresis state machine, sensor plausibility and stuck checks, EMA filter, thermal model and seeded noise generator from the repo, compiled to WebAssembly with Zig. The peak of 80.8 C and the transition times match the committed run.
+- **What is simulated:** the browser harness steps one 200 ms sample at a time. This is a model, not captured hardware data.
+- **What the page leaves out:** the FreeRTOS tasks, queues, semaphore, mutex and POSIX port. The same control logic runs as a single 200 ms loop in the browser, while `make run` runs the full three task program.
+- **Local:** serve the `demo/` folder with any static server, for example `python3 -m http.server` inside `demo/`, and open `index.html`. The build script is `demo/build_wasm.sh`.
+- **Files:** `demo/index.html`, `demo/harness.c`, `demo/build_wasm.sh`, `demo/control.wasm`, `demo/screenshot.png`.
+
+Story page: https://dwijjoshi14.github.io/#/work/rtos-task-scheduler · Portfolio: https://dwijjoshi14.github.io/
+
 ```
                      ┌──────────────────────────────────────────┐
    workload burst ──►│  thermal plant  C·dT/dt = P·load − h·(T−T∞) │
