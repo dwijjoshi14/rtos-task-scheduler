@@ -79,11 +79,11 @@ void ControlTask(void* params) {
              * actuator state, report the fault and keep watching. */
             metrics_record_fault(SENSOR_TIMEOUT);
             if (last_fault != SENSOR_TIMEOUT) {
-                SensorReading_t placeholder;
-                memset(&placeholder, 0, sizeof placeholder);
-                placeholder.tick_ms  = (uint32_t)xTaskGetTickCount();
-                placeholder.sequence = last_sequence;
-                publish(&placeholder, state, fan_duty_pct(state),
+                SensorReading_t held_reading;
+                memset(&held_reading, 0, sizeof held_reading);
+                held_reading.tick_ms  = (uint32_t)xTaskGetTickCount();
+                held_reading.sequence = last_sequence;
+                publish(&held_reading, state, fan_duty_pct(state),
                         critical, SENSOR_TIMEOUT);
                 last_fault = SENSOR_TIMEOUT;
             }

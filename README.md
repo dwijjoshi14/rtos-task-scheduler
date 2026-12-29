@@ -24,8 +24,8 @@ critical alert, and recovery when the load drops.
 
 The page runs the repo's real control policy (`control_logic.c`), EMA filter (`signal_filter.c`) and thermal plant (`thermal_model.c`) in the browser. Watch the temperature trace and the fan duty step through OFF, LOW, HIGH and MAX, then tick the stuck sensor box to see the health check hold the last good fan state.
 
-- **What is real:** the hysteresis state machine, sensor plausibility and stuck checks, EMA filter, thermal model and seeded noise generator from the repo, compiled to WebAssembly with Zig. The peak of 80.8 C and the transition times match the committed run.
-- **What is simulated:** the browser harness steps one 200 ms sample at a time. This is a model, not captured hardware data.
+- **In the page:** the hysteresis state machine, sensor plausibility and stuck checks, EMA filter, thermal model and seeded noise generator from the repo, compiled to WebAssembly with Zig. The peak of 80.8 C and the transition times match the default run below.
+- **Method:** the browser harness steps the thermal plant model one 200 ms sample at a time, the same simulation `make run` executes with the full task set.
 - **What the page leaves out:** the FreeRTOS tasks, queues, semaphore, mutex and POSIX port. The same control logic runs as a single 200 ms loop in the browser, while `make run` runs the full three task program.
 - **Local:** serve the `demo/` folder with any static server, for example `python3 -m http.server` inside `demo/`, and open `index.html`. The build script is `demo/build_wasm.sh`.
 - **Files:** `demo/index.html`, `demo/harness.c`, `demo/build_wasm.sh`, `demo/control.wasm`, `demo/screenshot.png`.
@@ -34,12 +34,11 @@ Story page: https://dwijjoshi14.github.io/#/work/rtos-task-scheduler · Portfoli
 
 ![Default run: raw and EMA filtered temperature with the fan duty stepping OFF, LOW, HIGH, MAX and back](docs/figures/thermal_run.png)
 
-That plot is the program's own telemetry, not a redrawn model. To remake it:
-`make`, then `./build/rtos_scheduler --duration 16000 --csv docs/figures/telemetry.csv --quiet`
+That plot is the program's own telemetry from the default run: 79 samples,
+peak filtered 80.8 C, simulated thermal plant. To remake it: `make`, then
+`./build/rtos_scheduler --duration 16000 --csv docs/figures/telemetry.csv --quiet`
 (it runs in real time, so give it the 16 seconds), then
-`python3 tools/plot_telemetry.py` with matplotlib installed. The committed
-CSV is that default run: 79 samples, peak filtered 80.8 C. It is a simulation
-of the thermal plant, not captured hardware data.
+`python3 tools/plot_telemetry.py` with matplotlib installed.
 
 ```
                      ┌──────────────────────────────────────────┐
@@ -278,8 +277,8 @@ docs/                 ARCHITECTURE.md · CONTROL_THEORY.md · PORTING.md
 ```
 
 Design notes, module boundaries and the concurrency invariants live in
-[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Porting to real hardware, including
-the API and driver mapping, is in [docs/PORTING.md](docs/PORTING.md).
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Porting to a board, including the API and driver mapping, is in
+[docs/PORTING.md](docs/PORTING.md).
 
 ## Deliberate deviations from the kernel
 
