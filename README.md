@@ -32,6 +32,15 @@ The page runs the repo's real control policy (`control_logic.c`), EMA filter (`s
 
 Story page: https://dwijjoshi14.github.io/#/work/rtos-task-scheduler · Portfolio: https://dwijjoshi14.github.io/
 
+![Default run: raw and EMA filtered temperature with the fan duty stepping OFF, LOW, HIGH, MAX and back](docs/figures/thermal_run.png)
+
+That plot is the program's own telemetry, not a redrawn model. To remake it:
+`make`, then `./build/rtos_scheduler --duration 16000 --csv docs/figures/telemetry.csv --quiet`
+(it runs in real time, so give it the 16 seconds), then
+`python3 tools/plot_telemetry.py` with matplotlib installed. The committed
+CSV is that default run: 79 samples, peak filtered 80.8 C. It is a simulation
+of the thermal plant, not captured hardware data.
+
 ```
                      ┌──────────────────────────────────────────┐
    workload burst ──►│  thermal plant  C·dT/dt = P·load − h·(T−T∞) │
