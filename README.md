@@ -295,6 +295,12 @@ simulation can prove:
 * **Mutex misuse is refused, not asserted**: a give or nested take by a
   non-owner returns `pdFAIL` and increments a diagnostic counter.
 
+## CAD model and simulation
+
+![Simulation](docs/figures/simulation.gif)
+
+Validated: 77 cases and 494 checks pass with 0 failures. The portfolio CAD model is in [`cad/`](cad/): a parametric CadQuery assembly with 34 named parts and 34,877 triangles ([`rtos-task-scheduler.glb`](cad/rtos-task-scheduler.glb), [`rtos-task-scheduler.step.gz`](cad/rtos-task-scheduler.step.gz)), designed, modelled and validated against its intended extents of 260 x 170 x 86 mm.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
